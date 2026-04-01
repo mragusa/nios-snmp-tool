@@ -1,0 +1,12 @@
+[project]
+name = "nios-snmp-tool"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "asyncclick>=8.3.0.7",
+    "asyncio>=4.0.0",
+    "pysnmp>=7.1.22",
+    "rich>=14.3.3",
+]
