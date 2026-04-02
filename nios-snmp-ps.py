@@ -16,6 +16,7 @@ from pysnmp.hlapi.v3arch.asyncio import (
     walk_cmd,
 )
 
+# SNMP OID Trees
 NIOS_OS = "1.3.6.1.2.1.1.1"
 NIOS_HOSTNAME = "1.3.6.1.2.1.1.5"
 MEMBER_UPTIME = "1.3.6.1.2.1.25.1.1"
@@ -25,6 +26,8 @@ HR_SW_RUN_PARAMETERS = "1.3.6.1.2.1.25.4.2.1.5"
 HR_SW_RUN_STATUS = "1.3.6.1.2.1.25.4.3.1.7"
 HR_SW_RUN_PERF_CPU = "1.3.6.1.2.1.25.5.1.1.1"
 HR_SW_RUN_PERF_MEM = "1.3.6.1.2.1.25.5.1.1.2"
+# Global variables
+console = Console()
 
 
 async def snmp_walk(host: str, community: str, base_oid: str, port: int = 161):
@@ -58,6 +61,7 @@ async def snmp_walk(host: str, community: str, base_oid: str, port: int = 161):
 @click.option("-t", "--target", help="NIOS Grid Member")
 @click.option("-c", "--community", help="SNMP community string")
 async def main(target: str, community: str):
+    # Query OIDs for system process and host information
     oper_system = await snmp_walk(target, community, NIOS_OS)
     membername = await snmp_walk(target, community, NIOS_HOSTNAME)
     uptime = await snmp_walk(target, community, MEMBER_UPTIME)
@@ -115,9 +119,7 @@ async def main(target: str, community: str):
                 psStatus,
                 cpu.get(idx, ""),
                 mem.get(idx, ""),
-                style="hot_pink",
             )
-    console = Console()
     console.print(table)
 
 
