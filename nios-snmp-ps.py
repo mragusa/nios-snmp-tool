@@ -101,7 +101,7 @@ async def main(target: str, community: str):
             psStatus = f"[yellow]{ps_status}"
         if names.get(idx, "") == "named" or names.get(idx, "") == "dhcpd":
             table.add_row(
-                idx,
+                str(idx),
                 names.get(idx, ""),
                 paths.get(idx, ""),
                 params.get(idx, ""),
@@ -112,7 +112,7 @@ async def main(target: str, community: str):
             )
         else:
             table.add_row(
-                idx,
+                str(idx),
                 names.get(idx, ""),
                 paths.get(idx, ""),
                 params.get(idx, ""),
